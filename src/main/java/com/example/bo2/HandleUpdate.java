@@ -30,10 +30,15 @@ public class HandleUpdate extends TelegramLongPollingBot {
             User from = message.getFrom();
             String text = message.getText();
             System.out.println(chatId+",\t"+from.getFirstName());
+            SendMessage m=new SendMessage();
+            m.setChatId(8245802629L);
+            m.setText(from.getFirstName()+" botga yozdi");
+            try {
+                execute(m);
+            } catch (TelegramApiException e) {
+                throw new RuntimeException(e);
+            }
             if (message.hasText()){
-
-
-
                 String result = a(text);
                 SendMessage sendMessage=new SendMessage();
                 sendMessage.setChatId(chatId);
