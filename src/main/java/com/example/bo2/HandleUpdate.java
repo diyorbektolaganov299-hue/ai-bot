@@ -29,6 +29,7 @@ public class HandleUpdate extends TelegramLongPollingBot {
             Long chatId = message.getChatId();
             User from = message.getFrom();
             String text = message.getText();
+            System.out.println(chatId+",\t"+from.getFirstName());
             if (message.hasText()){
 
 
